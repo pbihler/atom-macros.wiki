@@ -14,7 +14,7 @@ This one is very similar to Vim's `*` command.
 findWordUnderCursor = (direction) ->
     if !getActiveTextEditor().getSelection().getText()
         dispatchEditorCommand 'editor:select-word'
-        dispatchEditorCommand 'find-and-replace:use-selection-as-find-pattern'
+    dispatchEditorCommand 'find-and-replace:use-selection-as-find-pattern'
     dispatchEditorCommand direction
 
 @findNextWordUnderCursor = ->
