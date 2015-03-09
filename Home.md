@@ -1,5 +1,25 @@
 Atom-Macros wiki!
 
-This is the place to share your macors and your experiences with this plugin...
+This is the place to share your macros and your experiences with this plugin...
 
 [Examples, included in the source](https://github.com/pbihler/atom-macros/blob/master/SNIPPETS.md)
+
+# Motion Commands
+
+## Find Next Occurrence of Word Under Cursor
+
+This one is very similar to Vim's `*` command.
+
+```
+findWordUnderCursor = (direction) ->
+    if !getActiveTextEditor().getSelection().getText()
+        dispatchEditorCommand 'editor:select-word'
+        dispatchEditorCommand 'find-and-replace:use-selection-as-find-pattern'
+    dispatchEditorCommand direction
+
+@findNextWordUnderCursor = ->
+    findWordUnderCursor 'find-and-replace:find-next'
+
+@findPreviousWordUnderCursor = ->
+    findWordUnderCursor 'find-and-replace:find-previous'
+```
