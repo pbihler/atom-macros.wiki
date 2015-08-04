@@ -27,12 +27,14 @@ findWordUnderCursor = (direction) ->
 # Output to the editor
 ## Insert a binding.pry into the current file
 
-``` keymap.cson
+``` 
+# keymap.cson
 'atom-text-editor:not([mini])':
   'cmd-p': 'macros:pry'
 ```
 
-``` macros.coffee
+``` 
+# macros.coffee
 @pry = ->
   editor = getActiveTextEditor()
   editor.insertText("require 'pry'; binding.pry")
