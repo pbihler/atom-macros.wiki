@@ -23,3 +23,17 @@ findWordUnderCursor = (direction) ->
 @findPreviousWordUnderCursor = ->
     findWordUnderCursor 'find-and-replace:find-previous'
 ```
+
+# Output to the editor
+## Insert a binding.pry into the current file
+
+``` keymap.cson
+'atom-text-editor:not([mini])':
+  'cmd-p': 'macros:pry'
+```
+
+``` macros.coffee
+@pry = ->
+  editor = getActiveTextEditor()
+  editor.insertText("require 'pry'; binding.pry")
+```
