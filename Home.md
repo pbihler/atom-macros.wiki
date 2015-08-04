@@ -24,7 +24,7 @@ findWordUnderCursor = (direction) ->
     findWordUnderCursor 'find-and-replace:find-previous'
 ```
 
-# Typing macro (put text into the editor)
+# Typing macro
 ## Insert text into the current file
 ``` 
 # keymap.cson
